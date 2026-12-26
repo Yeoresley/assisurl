@@ -1,0 +1,40 @@
+{
+  "marca": "ASSI",
+  "empresa": "ASSI SURL",
+  "lema": "Tecnología que impulsa",
+  "descriptor": "Software · Equipamiento · Servicios tecnológicos",
+  "contacto": {
+    "nombre": "Yeoresley Dominguez Gomez",
+    "cargo": "Administrador Único",
+    "correo": "assi@enet.cu",
+    "telefono": "+5350946352"
+  },
+  "presentacion": "Desde 2022, en ASSI SURL ayudamos a empresas, instituciones y personas a elegir, implementar y mantener la tecnología que necesitan para su trabajo.",
+  "servicios": [
+    "Desarrollo y adaptación de software a medida",
+    "Instalación y actualización de aplicaciones propias y de terceros",
+    "Implementación y soporte de sistemas contables y financieros",
+    "Procesamiento y análisis de datos",
+    "Suministro, reparación y mantenimiento de equipos y periféricos"
+  ],
+  "valores": [
+    "Profesionalidad",
+    "Innovación",
+    "Compromiso",
+    "Calidad",
+    "Cercanía",
+    "Integridad",
+    "Superación"
+  ],
+  "mision": "Desarrollar e integrar soluciones tecnológicas que simplifiquen el trabajo, mejoren la gestión y faciliten la toma de decisiones de empresas, instituciones y personas, mediante software, equipamiento y servicios especializados, con calidad, innovación y atención cercana.",
+  "vision": "Ser una empresa tecnológica cubana de referencia nacional, con proyección internacional, reconocida por la excelencia de sus soluciones, la confianza de sus clientes y su capacidad para atraer, formar y desarrollar talento, creciendo de manera sostenible.",
+  "descripcion_valores": {
+    "Profesionalidad": "Trabajar con rigor, responsabilidad y conocimiento.",
+    "Innovación": "Buscar continuamente mejores formas de resolver problemas.",
+    "Compromiso": "Cumplir lo acordado y acompañar al cliente.",
+    "Calidad": "Entregar soluciones confiables y útiles.",
+    "Cercanía": "Comprender las necesidades reales de cada cliente.",
+    "Integridad": "Actuar con honestidad, ética y transparencia.",
+    "Superación": "Aprender, evolucionar y crecer como equipo."
+  }
+}

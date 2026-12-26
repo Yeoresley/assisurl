@@ -1,10 +1,17 @@
 ---
-layout: home
-permalink: "/"
-title: Athena Jekyll Theme
-
+layout: assi
+title: ASSI SURL
+permalink: /
 ---
 
-A simple and elegant theme for Jekyll and GitHub Pages.
+# {{ site.data.assi.descriptor }}
 
+{{ site.data.assi.presentacion }}
 
+[Conoce nuestra misión, visión y valores]({{ '/about/' | relative_url }})
+
+## Servicios
+
+{% for servicio in site.data.assi.servicios %}
+- {{ servicio }}
+{% endfor %}

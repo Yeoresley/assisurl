@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · {{ site.data.assi.lema }}</title>
+<meta name="description" content="{{ site.data.assi.presentacion | escape }}">
+<style>
+body{margin:0 auto;padding:0 6vw;max-width:52rem;font:1.125rem/1.6 system-ui,Arial,sans-serif;color:#182d49}
+header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem}
+header{padding:1.6rem 0;justify-content:space-between;border-bottom:3px solid #03ADED}
+img{display:block;width:12rem;max-width:100%;height:auto}
+a,h2{color:#2657A4}a{text-underline-offset:.22em}nav{font-weight:600;font-size:1rem}
+h1,h2{line-height:1.15;text-wrap:balance}h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.035em}
+main{padding:1rem 0 2rem}h2{margin:1.6em 0 .55em;font-size:1.45rem}ul{padding-left:1.2em}li{margin:.55em 0}li::marker{color:#2657A4}
+footer{padding:1.5rem 0 3rem;border-top:1px solid #b8cfe2;font-size:1rem}footer p{margin:.4em 0}
+</style>
+</head>
+<body>
+<header><a href="{{ '/' | relative_url }}"><img src="{{ '/assets/identidad/assi.png' | relative_url }}" width="635" height="275" alt="ASSI — Tecnología que impulsa"></a>
+<nav aria-label="Principal"><a href="{{ '/' | relative_url }}">Inicio</a><a href="{{ '/about/' | relative_url }}">Quiénes somos</a><a href="#contacto">Contacto</a></nav></header>
+<main>{{ content }}</main>
+{% assign c = site.data.assi.contacto %}
+<footer id="contacto"><strong>Contacto · ASSI SURL</strong>
+<p>{{ c.nombre }} · {{ c.cargo }}</p>
+<a href="mailto:{{ c.correo }}">{{ c.correo }}</a> · <a href="tel:{{ c.telefono }}">{{ c.telefono }}</a></footer>
+</body></html>
