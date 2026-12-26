@@ -1,5 +1,5 @@
 ---
-layout: assi
+layout: portal
 title: Quiénes somos
 permalink: /about/
 ---

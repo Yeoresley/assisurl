@@ -1,0 +1,7 @@
+/* ASSI SURL — acentos de identidad del Manual MAN-COM-01 v1.1 */
+:root {
+  --assi-brand-blue: #2657A4;
+  --assi-brand-cyan: #03ADED;
+}
+/* Estos valores no definen fondo, texto, acción primaria ni estados semánticos.
+   Compruebe contraste y establezca tokens de interfaz aparte. */

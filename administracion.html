@@ -1,0 +1,20 @@
+---
+layout: portal
+title: Administración
+permalink: /admin/
+---
+{% assign repo = 'https://github.com/Yeoresley/assisurl' %}
+<h1>Administración</h1>
+<p>Elige qué quieres actualizar. GitHub te pedirá iniciar sesión si hace falta. Solo las cuentas con permiso de escritura pueden publicar cambios directamente en la rama gh-pages.</p>
+<a class="action" href="{{ repo }}/edit/gh-pages/_data/assi.json">Editar datos de empresa y contacto →</a>
+<h2>Servicios</h2>
+<ul>{% assign items = site.servicios | sort: 'indice' %}{% for item in items %}
+<li><a class="more" href="{{ repo }}/edit/gh-pages/{{ item.path }}">Editar {{ item.title }}</a></li>
+{% endfor %}</ul>
+<h2>Publicación</h2>
+<p>Revisa los cambios antes de confirmarlos. Los archivos del repositorio son públicos. Nunca incluyas contraseñas, datos de clientes ni expedientes de trabajadores.</p>
+<ul>
+<li><a class="more" href="{{ repo }}/actions">Comprobar el despliegue</a></li>
+<li><a class="more" href="{{ repo }}/commits/gh-pages/">Consultar el historial de versiones</a></li>
+<li><a class="more" href="{{ repo }}/settings/access">Gestionar permisos en GitHub</a></li>
+</ul>

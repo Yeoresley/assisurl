@@ -1,0 +1,11 @@
+---
+layout: null
+---
+BEGIN:VCARD
+VERSION:3.0
+N:;{{ site.data.assi.empresa }};;;
+FN:{{ site.data.assi.empresa }}
+ORG:{{ site.data.assi.empresa }}
+TEL;TYPE=WORK,VOICE:{{ site.data.assi.contacto.telefono }}
+EMAIL;TYPE=WORK:{{ site.data.assi.contacto.correo }}
+END:VCARD

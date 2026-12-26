@@ -1,0 +1,122 @@
+{% assign a = site.data.assi %}{% assign c = a.contacto %}
+{% assign catalog = site.servicios | sort: 'indice' %}
+{% if page.collection == 'servicios' or page.url == '/about/' or page.url == '/admin/' %}{% assign home = '/' | relative_url %}{% endif %}
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+{% if page.url == '/admin/' %}<meta name="robots" content="noindex,nofollow">{% endif %}
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if home %}{{ page.title }} · {% endif %}{{ a.empresa }} · {{ a.lema }}</title>
+<meta name="description" content="{{ page.resumen | default: a.presentacion | escape }}">
+<link rel="stylesheet" href="{{ '/assets/identidad/brand-tokens.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/web.css' | relative_url }}">
+<script defer src="{{ '/assets/web.js' | relative_url }}"></script>
+<link rel="icon" href="{{ '/assets/identidad/assi.png' | relative_url }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page.title | escape }} · {{ a.lema }}">
+<meta property="og:description" content="{{ page.resumen | default: a.presentacion | escape }}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":{{ a.empresa | jsonify }},"email":{{ c.correo | jsonify }},"telephone":{{ c.telefono | jsonify }},"slogan":{{ a.lema | jsonify }}}
+</script>
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header><div class="wrap bar">
+<a class="brand" href="{{ home }}#inicio"><img src="{{ '/assets/identidad/assi.png' | relative_url }}" width="635" height="275" alt="ASSI — Tecnología que impulsa"></a>
+<nav id="nav" aria-label="Principal">
+<a href="{{ home }}#inicio">Inicio</a><a href="{{ home }}#servicios">Servicios</a><a href="{{ home }}#empresa">Empresa</a><a href="{{ home }}#atencion">Atención</a><a href="{{ home }}#contacto">Contacto</a>
+</nav>
+<button id="theme" aria-label="Activar modo claro"><svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button class="action top" data-open="0">Preparar consulta <span>→</span></button>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+</div></header>
+<main id="contenido">
+{% if page.collection == 'servicios' %}
+<section class="wrap detail">
+<a href="{{ home }}#servicios">← Todos los servicios</a>
+<div class="split">
+<div>
+<img class="symbol" src="{{ '/assets/identidad/iconos/' | relative_url }}{{ page.icono }}.svg" width="64" height="64" alt="">
+<h1>{{ page.title }}</h1>
+<p>{{ page.resumen }}</p>
+<div class="choices"><button class="action" data-open="0" data-intent="Cotización">Pedir cotización →</button>
+<button class="secondary" data-open="0" data-intent="Soporte técnico">Solicitar soporte</button></div>
+</div>
+<aside>
+<div class="label">Antes de escribir</div>
+<h2>¿Qué información nos ayuda?</h2>
+<ul>{% for q in page.preguntas %}<li>{{ q }}</li>{% endfor %}</ul>
+</aside></div>
+<h2>Ejemplo práctico</h2>
+<p>{{ page.ejemplo }}</p>
+</section>
+{% elsif home %}
+<article class="wrap detail">{{ content }}</article>
+{% else %}
+<div class="hero"><div class="wrap">
+<img class="world" src="{{ '/assets/mundo.webp' | relative_url }}" alt="" fetchpriority="high">
+<div class="intro">
+<div class="label">{{ a.empresa }}</div>
+<h1>Tecnología<br>que <em>impulsa</em></h1>
+<p>{{ a.descriptor | replace: " ·", " ·" }}</p>
+<div class="links"><a class="action" href="#servicios">Ver servicios <span>↓</span></a><a class="secondary" href="#contacto">Contáctanos <span>→</span></a></div>
+</div>
+</div></div>
+<section class="wrap" id="servicios">
+<div class="label">Servicios</div>
+<h2>Soluciones tecnológicas</h2>
+<ul class="services">
+{% for service in catalog %}
+<li><a href="{{ service.url | relative_url }}">
+<img src="{{ '/assets/identidad/iconos/' | relative_url }}{{ service.icono }}.svg" width="52" height="52" alt="">
+<h3>{{ service.title }}</h3>
+<p>{{ a.servicios[service.indice] }}</p>
+<b>Ver detalles →</b></a></li>
+{% endfor %}
+</ul></section>
+<section class="wrap split" id="empresa"><div><div class="label">Empresa</div><h2>Sobre {{ a.empresa }}</h2><p>{{ a.presentacion }}</p><a class="more" href="{{ '/about/' | relative_url }}">Conoce ASSI →</a></div>
+<div><details open><summary>Misión</summary>{{ a.mision }}</details>
+<details><summary>Visión</summary>{{ a.vision }}</details>
+<details><summary>Valores corporativos</summary>
+{% for value in a.valores %}<p><b>{{ value }}</b> — {{ a.descripcion_valores[value] }}</p>{% endfor %}
+</details></div></section>
+<section class="wrap" id="atencion">
+<div class="label">Atención</div>
+<h2>¿Cómo podemos ayudarte?</h2>
+<div class="cards">
+<button data-open="0"><svg viewBox="0 0 24 24"><path d="M3 17V9a9 9 0 0 1 18 0v8M3 11h4v7H4q-1 0-1-1zm18 0h-4v7h4q0 4-8 4"/></svg><strong>Clientes</strong>Solicita información o prepara el seguimiento de un pedido.</button>
+<button data-open="1"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 3a4 4 0 0 1 0 8m2 3q5 1 4 7"/></svg><strong>Trabajadores</strong>Organiza una solicitud laboral o una consulta administrativa.</button>
+<button data-open="2"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="M8 6V3h8v3M2 11q10 5 20 0M12 12v4"/></svg><strong>Colaboradores</strong>Presenta una propuesta de colaboración entre organizaciones.</button>
+</div></section>
+<section class="wrap split" id="preguntas"><div><div class="label">Ayuda</div><h2>Preguntas frecuentes</h2></div>
+<div><details><summary>¿Cómo envío mi consulta?</summary>Prepara el mensaje y pulsa «Abrir correo». También puedes copiarlo o descargarlo y enviarlo a <a href="mailto:{{ c.correo }}">{{ c.correo }}</a>. Esta página solo genera el texto, sin enviarlo ni registrar un trámite.</details>
+<details><summary>¿Qué datos debo incluir?</summary>Indica el motivo y el resultado que esperas. Evita contraseñas, documentos de identidad, datos bancarios e información confidencial.</details>
+<details><summary>¿Puedo consultar información laboral privada?</summary>Este sitio es público. Para consultar expedientes o gestionar documentos internos, utiliza el canal autorizado por tu responsable.</details></div></section>
+{% endif %}
+<section class="wrap split" id="contacto">
+<div><div class="label">Contacto</div><h2>Habla con ASSI</h2></div>
+<div><p>{{ c.nombre }} · {{ c.cargo }}</p>
+<a href="mailto:{{ c.correo }}">{{ c.correo }}</a>
+<a href="tel:{{ c.telefono }}">{{ c.telefono }}</a><br>
+<a download href="{{ '/assi.vcf' | relative_url }}">Guardar contacto ↓</a></div>
+</section>
+</main>
+<footer class="wrap">© ASSI SURL <a href="#inicio">Volver arriba ↑</a></footer>
+<dialog aria-labelledby="title"><form>
+<button type="button" id="close" aria-label="Cerrar">×</button>
+<h2 id="title">Preparar consulta</h2>
+<label>Perfil<select><option>Clientes</option><option>Trabajadores</option><option>Colaboradores</option></select></label>
+<label id="reason">Motivo<select id="intent"><option>Información</option><option>Cotización</option><option>Soporte técnico</option></select></label>
+<label id="topic">Servicio<select id="service">
+<option value="">Consulta general</option>
+{% for item in catalog %}
+<option value="{{ item.title }}" data-guide="{{ item.preguntas | join: '|' | escape }}" {% if item.url == page.url %}selected{% endif %}>{{ item.title }}</option>
+{% endfor %}
+</select></label>
+<label>Mensaje<textarea rows="6" required maxlength="3000"></textarea></label>
+<p>Personaliza el texto sin datos sensibles. Puedes copiarlo o abrir tu aplicación de correo y revisar el mensaje antes de enviarlo. El borrador se borra al recargar la página.</p>
+<button class="action">Copiar mensaje</button>
+<button type="button" id="save">Descargar texto</button>
+<a id="email" href="mailto:{{ c.correo }}">Abrir correo</a><div role="status"></div></form></dialog>
+</body></html>
